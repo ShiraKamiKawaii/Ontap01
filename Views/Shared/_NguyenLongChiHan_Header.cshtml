@@ -1,0 +1,36 @@
+@model IEnumerable<LoaiHang>
+
+<div class="wrap">
+    <header class="header">
+        <div class="header_top">
+            <div class="logo">
+                <a asp-controller="Home" asp-action="Index" aria-label="Trang chủ">
+                    <img src="~/images/logo.png" alt="Cửa hàng trực tuyến" />
+                </a>
+            </div>
+            <div class="cart">
+                <p>Xin chào <span>Nguyễn Long Chi Hân</span></p>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="header_bottom">
+            <nav class="menu" aria-label="Danh mục hàng hóa">
+                <ul>
+                    <li class="active">
+                        <a class="category-filter" asp-controller="Home" asp-action="Index" data-products-url="@Url.Action("Products", "Home")">Nguyễn Long Chi Hân</a>
+                    </li>
+                    @foreach (var category in Model)
+                    {
+                        <li>
+                            <a class="category-filter" asp-controller="Home" asp-action="Index" asp-route-categoryId="@category.MaLoai" data-products-url="@Url.Action("Products", "Home", new { categoryId = category.MaLoai })">@category.TenLoai</a>
+                        </li>
+                    }
+                    <li>
+                        <a asp-controller="Home" asp-action="Create">Thêm hàng hóa</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="clear"></div>
+        </div>
+    </header>
+</div>

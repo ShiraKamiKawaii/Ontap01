@@ -1,0 +1,52 @@
+@model HangHoa
+
+<div class="wrap">
+    <div class="main">
+        <div class="content">
+            <div class="content_top">
+                <div class="heading">
+                    <h3>Thêm hàng hóa mới</h3>
+                </div>
+                <div class="clear"></div>
+            </div>
+            <form asp-action="Create" method="post" class="exam-form">
+                <div asp-validation-summary="All" class="validation-summary"></div>
+                <div class="form-row">
+                    <label asp-for="MaLoai">Loại hàng</label>
+                    <select asp-for="MaLoai">
+                        <option value="">-- Chọn loại hàng --</option>
+                        @foreach (var category in (IEnumerable<LoaiHang>)ViewBag.Categories)
+                        {
+                            <option value="@category.MaLoai">@category.TenLoai</option>
+                        }
+                    </select>
+                    <span asp-validation-for="MaLoai" class="field-validation"></span>
+                </div>
+                <div class="form-row">
+                    <label asp-for="TenHang">Tên hàng</label>
+                    <input asp-for="TenHang" />
+                    <span asp-validation-for="TenHang" class="field-validation"></span>
+                </div>
+                <div class="form-row">
+                    <label asp-for="Gia">Giá</label>
+                    <input asp-for="Gia" type="number" min="100" max="5000" step="1" />
+                    <span asp-validation-for="Gia" class="field-validation"></span>
+                </div>
+                <div class="form-row">
+                    <label asp-for="Anh">Tên file ảnh</label>
+                    <input asp-for="Anh" placeholder="Img_1.jpg" />
+                    <span asp-validation-for="Anh" class="field-validation"></span>
+                    <small>Chấp nhận .jpg, .png, .gif hoặc .tiff. Nhập tên ảnh có sẵn trong thư mục wwwroot/images.</small>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="exam-submit">Lưu hàng hóa</button>
+                    <a asp-action="Index" class="exam-cancel">Quay lại</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

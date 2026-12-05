@@ -1,0 +1,108 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+body {
+  margin-bottom: 0;
+}
+
+.grid_1_of_4 > img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+}
+
+.exam-form {
+  max-width: 640px;
+  padding: 24px;
+  background: #f7f7f7;
+  border: 1px solid #e5e5e5;
+}
+
+.form-row {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.form-row label {
+  color: #303030;
+  font-weight: bold;
+}
+
+.form-row input,
+.form-row select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+.form-row small {
+  color: #666;
+}
+
+.field-validation,
+.validation-summary {
+  color: #b81d22;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.exam-submit,
+.exam-cancel {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 0;
+  background: #b81d22;
+  color: #fff;
+  cursor: pointer;
+}
+
+.exam-cancel {
+  background: #555;
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    width: 94%;
+  }
+
+  .exam-form {
+    padding: 16px;
+  }
+}

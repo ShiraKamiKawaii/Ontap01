@@ -1,0 +1,36 @@
+@model IEnumerable<HangHoa>
+
+<div class="content_top">
+    <div class="heading">
+        <h3>Sản phẩm của Nguyễn Long Chi Hân</h3>
+    </div>
+    <div class="see">
+        <p><a asp-controller="Home" asp-action="Create">Thêm hàng hóa mới</a></p>
+    </div>
+    <div class="clear"></div>
+</div>
+<div class="section group">
+    @if (!Model.Any())
+    {
+        <p>Không có hàng hóa phù hợp.</p>
+    }
+    else
+    {
+        @foreach (var product in Model)
+        {
+            <div class="grid_1_of_4 images_1_of_4">
+                <img src="@Url.Content("~/images/" + (string.IsNullOrWhiteSpace(product.Anh) ? "preview.jpg" : product.Anh))" alt="@product.TenHang" />
+                <h2>@product.TenHang</h2>
+                <div class="price-details">
+                    <div class="price-number">
+                        <p><span class="rupees">@string.Format("{0:N0}", product.Gia) đ</span></p>
+                    </div>
+                    <div class="add-cart">
+                        <h4>@product.LoaiHang.TenLoai</h4>
+                    </div>
+                    <div class="clear"></div>
+                </div>
+            </div>
+        }
+    }
+</div>
